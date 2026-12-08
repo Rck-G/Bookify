@@ -1,0 +1,10 @@
+node_modules/
+backend/database.sqlite
+backend/auditoria.log
+.DS_Store
+.env
+backend/database.sqlite-shm
+backend/database.sqlite-wal
+backend/.env
+backend/*.log
+backend/node_modules/

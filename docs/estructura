@@ -1,0 +1,14 @@
+BOOKIFY — ESTRUCTURA DEL PROYECTO
+
+backend/src/config/       Inicialización de SQLite, migraciones y datos semilla.
+backend/src/controllers/  Reglas de negocio y respuestas HTTP.
+backend/src/middlewares/  Autenticación, autorización, validación y errores.
+backend/src/models/       Acceso a datos y clases BaseModel/BookModel/UserModel.
+backend/src/routes/       Definición de endpoints REST.
+backend/src/utils/        Auditoría y cálculo de métricas en Worker Thread.
+backend/tests/            Pruebas de integración de API.
+frontend/                 HTML, CSS y JavaScript del cliente.
+docs/                     Informe, diagrama ER, esquema SQL y presentación.
+evidencias/codigo/        Capturas de implementación y verificación.
+
+Verificación: desde backend ejecutar npm run verify y npm run test:coverage.

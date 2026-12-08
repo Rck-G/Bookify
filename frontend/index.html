@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biblioteca Digital: explora, consulta y gestiona préstamos de libros.">
+  <title>Bookify Digital Hub | Leer nos conecta</title>
+
+  <!-- Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== BARRA LATERAL ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">B</span>
+        <span>Bookify<span class="brand-light">Digital Hub</span></span>
+      </a>
+
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav>
+        <button class="nav-item active" data-view="catalog"><span>▦</span> Explorar catálogo</button>
+        <button class="nav-item" data-view="loans"><span>◷</span> Mis préstamos</button>
+        <button class="nav-item staff-only hidden" data-view="dashboard"><span>▥</span> Panel de gestión</button>
+        <button class="nav-item staff-only hidden" data-view="users"><span>♙</span> Usuarios</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <b>Un mundo por descubrir</b>
+          <p>Encuentra tu próxima gran historia.</p>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle">
+          ◐ <span> Cambiar apariencia</span>
+        </button>
+
+        <div class="profile" id="profile">
+          <div class="avatar">L</div>
+          <div>
+            <b>Visitante</b>
+            <small>Explorador</small>
+          </div>
+          <button id="loginOpen" class="login-small">Ingresar</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="main">
+      <!-- Barra superior -->
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <span class="eyebrow">TU ESPACIO DE LECTURA</span>
+          <h1 id="pageTitle">Explora nuestra biblioteca</h1>
+        </div>
+        <div class="top-actions">
+          <span class="status-pill"><i></i> Biblioteca en línea</span>
+          <button class="icon-btn" id="topLogin" aria-label="Iniciar sesión">♙</button>
+        </div>
+      </header>
+
+      <!-- Sección Hero / Banner -->
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <span class="hero-tag">✦ CONOCIMIENTO SIN LÍMITES</span>
+          <h2>Cada libro abre<br>una <em>nueva posibilidad.</em></h2>
+          <p>Descubre historias, aprende algo nuevo y encuentra ese libro que estabas buscando.</p>
+          <button class="primary-btn" id="exploreBtn">Explorar colección <span>→</span></button>
+        </div>
+
+        <div class="hero-art">
+          <div class="sun"></div>
+          <div class="book-stack">
+            <div class="book book-one"></div>
+            <div class="book book-two"></div>
+            <div class="book book-three"></div>
+            <div class="plant">✧</div>
+          </div>
+          <div class="hero-note">LEE · IMAGINA · CRECE</div>
+        </div>
+      </section>
+
+      <!-- Vista 1: Catálogo de libros -->
+      <section class="content-section" id="catalogView">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">COLECCIÓN SELECCIONADA</span>
+            <h2>Encuentra tu próximo libro</h2>
+            <p>Explora nuestro catálogo y elige tu siguiente lectura.</p>
+          </div>
+          <div class="heading-actions">
+            <span class="result-count" id="resultCount">Cargando colección…</span>
+            <button class="primary-btn staff-only hidden" id="newBookBtn">+ Nuevo libro</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" placeholder="Buscar por título, autor o ISBN…" aria-label="Buscar libros">
+            <kbd>⌘ K</kbd>
+          </label>
+          <select id="categoryFilter" aria-label="Filtrar por categoría">
+            <option value="">Todas las categorías</option>
+          </select>
+          <label class="available-check">
+            <input type="checkbox" id="availableFilter"> Solo disponibles
+          </label>
+        </div>
+
+        <div class="book-grid" id="bookGrid">
+          <div class="loading">Preparando tu biblioteca…</div>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+
+      <!-- Vista 2: Mis préstamos -->
+      <section class="content-section hidden" id="loansView">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">TU ACTIVIDAD</span>
+            <h2>Mis préstamos</h2>
+            <p>Consulta tus libros y fechas de devolución.</p>
+          </div>
+        </div>
+        <div id="loansList" class="table-wrap">Inicia sesión para consultar tus préstamos.</div>
+        <div class="section-heading" style="margin-top:32px">
+          <div><h2>Mis reservas</h2><p>Consulta y administra tus solicitudes de reserva.</p></div>
+        </div>
+        <div id="reservationsList" class="table-wrap">Inicia sesión para consultar tus reservas.</div>
+      </section>
+
+      <!-- Vista 3: Panel de gestión (Staff) -->
+      <section class="content-section hidden" id="dashboardView">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">RESUMEN GENERAL</span>
+            <h2>Panel de gestión</h2>
+            <p>Indicadores principales de la biblioteca.</p>
+          </div>
+        </div>
+        <div id="statsGrid" class="stats-grid"></div>
+        <div id="recentLoans" class="table-wrap"></div>
+      </section>
+
+      <!-- Vista 4: Gestión de usuarios (Staff) -->
+      <section class="content-section hidden" id="usersView">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ADMINISTRACIÓN</span>
+            <h2>Gestión de usuarios</h2>
+            <p>Controla el acceso y los perfiles de la plataforma.</p>
+          </div>
+          <button class="primary-btn" id="newUserBtn">+ Nuevo usuario</button>
+        </div>
+        <div id="usersList" class="table-wrap"></div>
+      </section>
+
+      <!-- Pie de página -->
+      <footer>
+        <div>
+          <span>© 2026 Bookify Digital Hub</span>
+          <small style="display:block; margin-top:4px;">Diseñada para que leer sea más sencillo.</small>
+        </div>
+        <div>
+          <strong>Creado por:</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; line-height:1.6;">
+            <li>Julcamoro Pairazaman Rick G.</li>
+            <li>Casanova Fernandez Karla P.</li>
+            <li>Farias Arbildo Franklin</li>
+            <li>Mendoza Huancajulca Juan Miguel</li>
+            <li>Vegas Gutierrez Irwin</li>
+          </ul>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== MODALES ==================== -->
+  <!-- Modal: Iniciar sesión -->
+  <div class="modal-backdrop hidden" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">BIENVENIDO DE VUELTA</span>
+      <h2>Inicia sesión</h2>
+      <p>Accede a tus préstamos y a tu espacio personal.</p>
+
+      <form id="loginForm">
+        <label>
+          Correo electrónico
+          <input type="email" name="email" required placeholder="tu@correo.com">
+        </label>
+        <label>
+          Contraseña
+          <input type="password" name="password" required minlength="8" placeholder="Tu contraseña">
+        </label>
+        <button class="primary-btn full">Ingresar a mi cuenta <span>→</span></button>
+        <small id="loginError" class="form-error"></small>
+      </form>
+
+      <div class="modal-foot">¿Aún no tienes cuenta? <button type="button" class="text-btn" id="openRegister">Crear una cuenta de miembro</button></div>
+    </div>
+  </div>
+
+  <!-- Modal: Registro público de miembros -->
+  <div class="modal-backdrop hidden" id="registerModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">ÚNETE A BOOKIFY</span>
+      <h2>Crear cuenta de miembro</h2>
+      <p>Regístrate gratis para solicitar préstamos y reservar libros.</p>
+      <form id="registerForm">
+        <label>Nombre completo
+          <input name="full_name" required minlength="3" maxlength="120" autocomplete="name" placeholder="Tu nombre y apellidos">
+        </label>
+        <label>Correo electrónico
+          <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="tu@correo.com">
+        </label>
+        <label>Teléfono <span class="muted">(opcional)</span>
+          <input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Tu número de contacto">
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+        </label>
+        <label>Confirmar contraseña
+          <input name="password_confirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Repite tu contraseña">
+        </label>
+        <small id="registerError" class="form-error"></small>
+        <button class="primary-btn full" type="submit">Crear mi cuenta →</button>
+      </form>
+      <div class="modal-foot">¿Ya tienes una cuenta? <button type="button" class="text-btn" id="backToLogin">Iniciar sesión</button></div>
+    </div>
+  </div>
+
+  <!-- Modal: Detalle del libro -->
+  <div class="modal-backdrop hidden" id="bookModal" aria-hidden="true">
+    <div class="modal book-detail">
+      <button class="modal-close" data-close>×</button>
+      <div id="bookDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar libro (Staff) -->
+  <div class="modal-backdrop hidden" id="bookFormModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">CATÁLOGO DE BIBLIOTECA</span>
+      <h2 id="bookFormTitle">Registrar libro</h2>
+
+      <form id="bookForm">
+        <input type="hidden" name="id">
+        <label>
+          Título
+          <input name="title" required maxlength="180" placeholder="Ej. Clean Architecture">
+        </label>
+        <label>
+          Autor
+          <input name="author" required maxlength="180" placeholder="Ej. Robert C. Martin">
+        </label>
+        <label>
+          ISBN
+          <input name="isbn" required maxlength="180" placeholder="Ej. 978-0134494166">
+        </label>
+        <label>
+          Categoría
+          <input name="category" required maxlength="180" placeholder="Ej. Programación">
+        </label>
+        <label>
+          Ejemplares totales
+          <input name="total_copies" type="number" min="1" max="100000" value="1" required>
+        </label>
+        <label>
+          Descripción
+          <input name="description" maxlength="2000" placeholder="Breve reseña del libro">
+        </label>
+        <button class="primary-btn full">Guardar libro →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Crear usuario -->
+  <div class="modal-backdrop hidden" id="userModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close>×</button>
+      <span class="eyebrow">NUEVO REGISTRO</span>
+      <h2>Crear usuario</h2>
+
+      <form id="userForm">
+        <label>
+          Nombre completo
+          <input name="full_name" required minlength="3">
+        </label>
+        <label>
+          Correo electrónico
+          <input name="email" type="email" required>
+        </label>
+        <label>
+          Teléfono (opcional)
+          <input name="phone" type="tel" maxlength="30">
+        </label>
+        <label>
+          Contraseña temporal
+          <input name="password" type="password" minlength="8" required>
+        </label>
+        <label>
+          Rol
+          <select name="role">
+            <option value="member">Miembro</option>
+            <option value="librarian">Bibliotecario</option>
+          </select>
+        </label>
+        <button class="primary-btn full">Guardar usuario →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

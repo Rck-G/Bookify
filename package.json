@@ -1,0 +1,17 @@
+{
+  "name": "bookify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bookify - Biblioteca Digital",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "npm ci --prefix backend",
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "test": "npm test --prefix backend",
+    "check": "npm run check --prefix backend",
+    "verify": "npm run verify --prefix backend"
+  }
+}

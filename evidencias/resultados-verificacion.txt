@@ -1,0 +1,10 @@
+Bookify — verificación técnica
+Fecha de ejecución: 2026-12-01
+
+npm run verify: correcto
+Pruebas: 16 aprobadas, 0 fallidas
+Cobertura de líneas: 88.22 %
+Cobertura de ramas: 59.93 %
+Cobertura de funciones: 85.29 %
+
+Prueba de concurrencia: dos solicitudes simultáneas para un único ejemplar; una responde 201 y la otra 409. El inventario no queda negativo.

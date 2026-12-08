@@ -1,0 +1,21 @@
+{
+  "name": "biblioteca-digital-backend",
+  "version": "1.0.0",
+  "description": "API REST para gestión de biblioteca digital",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --experimental-test-coverage --test tests/*.test.js",
+    "check": "node --check src/app.js && node --check src/config/db.js && node --check src/config/seedBooks.js && node --check src/controllers/auth.controller.js && node --check src/controllers/books.controller.js && node --check src/controllers/loans.controller.js && node --check src/controllers/users.controller.js && node --check src/middlewares/auth.js && node --check src/middlewares/errorHandler.js && node --check src/middlewares/validator.js && node --check src/models/BaseModel.js && node --check src/models/BookModel.js && node --check src/models/UserModel.js && node --check src/routes/auth.routes.js && node --check src/routes/books.routes.js && node --check src/routes/loans.routes.js && node --check src/routes/users.routes.js && node --check src/utils/fileSyncLogger.js && node --check src/utils/reportWorker.js && node --check ../frontend/js/app.js",
+    "verify": "npm run check && npm test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
